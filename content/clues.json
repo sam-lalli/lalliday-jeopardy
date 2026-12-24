@@ -1,0 +1,49 @@
+{
+  "title": "Lalliday Trivia",
+  "teams": [
+    { "id": "red", "name": "Red Team", "color": "red" },
+    { "id": "white", "name": "White Team", "color": "white" }
+  ],
+  "categories": [
+    {
+      "name": "Mistle-Mark & Michelle",
+      "clues": [
+        { "value": 100, "clue": "How many Grandkids do Mark and Michelle have?", "answer": "11" },
+        { "value": 300, "clue": "What brand is Mark's primary roadbike?", "answer": "BMC" },
+        { "value": 500, "clue": "What age did Michelle have her first kiss?", "answer": "15" }
+      ]
+    },
+    {
+      "name": "Fa La La Lauren & Greg",
+      "clues": [
+        { "value": 100, "clue": "What are the names of The Soderberg's cats?", "answer": "Coconut and Willow" },
+        { "value": 300, "clue": "What is the name of Sofia's Boyfriend?", "answer": "Grady" },
+        { "value": 500, "clue": "What is the name of Greg's law firm?", "answer": "skddk" }
+      ]
+    },
+    {
+      "name": "Jingle Biz Rock feat. Garrett",
+      "clues": [
+        { "value": 100, "clue": "Who is Garrett's favorite football team", "answer": "BYU" },
+        { "value": 300, "clue": "What street does Biz live on", "answer": "Ramona Ave" },
+        { "value": 500, "clue": "What year did Biz graduate hair school?", "answer": "2006" }
+      ]
+    },
+    {
+      "name": "Let It Joe & Cassie",
+      "clues": [
+        { "value": 100, "clue": "What is the name of Cassie's sister's?", "answer": "Lindsey" },
+        { "value": 300, "clue": "How much does Trey weigh", "answer": "70" },
+        { "value": 500, "clue": "What lake did Joe and Cassie meet on?", "answer": "Mantua Reservoir" }
+      ]
+    },
+    {
+      "name": "Away In A Dan-ger & Bri",
+      "clues": [
+        { "value": 100, "clue": "What year did Dan miss Christmas?", "answer": "2016" },
+        { "value": 300, "clue": "What day did Dan and Bri get engaged", "answer": "Memorial Day" },
+        { "value": 500, "clue": "What did Bri get her degree in?", "answer": "Communications" }
+      ]
+    }
+  ]
+}
