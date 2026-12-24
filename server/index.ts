@@ -161,6 +161,7 @@ io.on('connection', (socket) => {
   onAdmin(socket, 'admin:judge', (p) =>
     isObj(p) && (p.result === 'correct' || p.result === 'incorrect') ? { type: 'judge', result: p.result } : null,
   );
+  onAdmin(socket, 'admin:award', (p) => (isObj(p) && typeof p.team === 'string' ? { type: 'award', team: p.team } : null));
   onAdmin(socket, 'admin:skip', () => ({ type: 'skip' }));
   onAdmin(socket, 'admin:setTurn', (p) => (isObj(p) && typeof p.team === 'string' ? { type: 'setTurn', team: p.team } : null));
   onAdmin(socket, 'admin:backToBoard', () => ({ type: 'backToBoard' }));

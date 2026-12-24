@@ -87,6 +87,19 @@ export function reduce(state: GameState, action: Action, config: GameConfig): Ou
       });
     }
 
+    case 'award': {
+      // Manual award after both teams missed (or a skip): host gives the value to either team.
+      if (state.phase !== 'reveal' || !state.active) return reject(state, 'wrong phase');
+      if (state.lastResult !== 'incorrect' && state.lastResult !== 'skipped') return reject(state, 'already scored');
+      if (!config.teams.includes(action.team)) return reject(state, 'bad team');
+      return accept({
+        ...state,
+        answering: action.team,
+        scores: { ...state.scores, [action.team]: state.scores[action.team] + valueAt(state.active.cat, state.active.idx)! },
+        lastResult: 'correct',
+      });
+    }
+
     case 'timeout': {
       if (state.phase !== 'clue' || state.steal || state.timerEndsAt === null) return reject(state, 'no timer running');
       if (action.now < state.timerEndsAt) return reject(state, 'timer not finished');

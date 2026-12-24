@@ -121,6 +121,26 @@ describe('turns', () => {
   });
 });
 
+describe('manual award', () => {
+  const bothMiss: Action[] = [pick(), { type: 'judge', result: 'incorrect' }, { type: 'judge', result: 'incorrect' }];
+  it('host can give the points to either team after both miss', () => {
+    expect(run([...bothMiss, { type: 'award', team: 'green' }]).scores).toEqual({ red: 0, green: 300 });
+    expect(run([...bothMiss, { type: 'award', team: 'red' }]).scores).toEqual({ red: 300, green: 0 });
+  });
+  it('cannot be awarded twice, or while the clue is live', () => {
+    const s = run([...bothMiss, { type: 'award', team: 'red' }]);
+    expect(reduce(s, { type: 'award', team: 'green' }, config).ok).toBe(false);
+    expect(reduce(run([pick()]), { type: 'award', team: 'red' }, config).ok).toBe(false);
+  });
+  it('works after a skip too, and rejects unknown teams', () => {
+    expect(run([pick(), { type: 'skip' }, { type: 'award', team: 'green' }]).scores.green).toBe(300);
+    expect(reduce(run(bothMiss), { type: 'award', team: 'nope' }, config).ok).toBe(false);
+  });
+  it('skipping (back to board) leaves scores alone', () => {
+    expect(run([...bothMiss, { type: 'backToBoard' }]).scores).toEqual({ red: 0, green: 0 });
+  });
+});
+
 describe('skip and back', () => {
   it('skip reveals with no score change', () => {
     const s = run([pick(), { type: 'skip' }]);

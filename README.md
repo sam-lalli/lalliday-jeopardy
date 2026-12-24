@@ -9,7 +9,7 @@ Open `/admin` (PIN required). `/` and `/board` redirect there.
 0. At the start of a game (and after New game) pick which team goes first on the on-screen selector.
 1. The team whose turn it is (highlighted in the score bar) picks a card. A 15 second timer starts for that team.
 2. Click **Correct** to award the value to the team on the clue. **Incorrect**, or the timer running out, passes the clue to the other team with no timer.
-3. If the other team is wrong too, the answer is revealed and nobody scores. **Skip** reveals with no score change.
+3. If the other team is wrong too (or you hit **Skip**), the answer is revealed and you choose: **Award** the points to either team, or **Skip (no points)**.
 4. **Back to board** marks the card used and hands the next pick to the other team.
 5. After all 15 cards, the winner (or a tie) is shown.
 

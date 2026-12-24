@@ -175,19 +175,19 @@ export default function Admin() {
             {phase === 'clue' && answering ? (
               <>
                 <div className={`${styleOf(answering).bg} ${styleOf(answering).fg} rounded-2xl px-6 py-3 text-2xl md:text-4xl font-bold`}>
-                  {game.steal ? `Steal! ${answering.name}` : `${answering.name}, you're up`}
+                  {game.steal ? `${answering.name}` : `Time to dominate`}
                 </div>
                 {secondsLeft !== null ? (
                   <div className={`font-display font-bold text-6xl md:text-8xl tabular-nums ${secondsLeft <= 5 ? 'text-candy animate-pulse' : 'text-gold'}`}>
                     {secondsLeft}
                   </div>
                 ) : (
-                  <div className="text-xl opacity-70">No timer on the steal</div>
+                  <div className="text-xl opacity-70">This is your chance, take it!</div>
                 )}
               </>
             ) : (
               <div className="text-3xl opacity-80">
-                {game.lastResult === 'correct' ? `Correct! +${s.categories[active.cat].values[active.idx]} ${answering?.name ?? ''}` : game.lastResult === 'incorrect' ? 'No one got it' : 'Skipped'}
+                {game.lastResult === 'correct' ? `Correct! +${s.categories[active.cat].values[active.idx]} ${answering?.name ?? ''}` : game.lastResult === 'incorrect' ? '' : 'Skipped'}
               </div>
             )}
           </div>
@@ -197,7 +197,15 @@ export default function Admin() {
               <button className={`${btn} bg-candy`} onClick={() => act('admin:judge', { result: 'incorrect' })}>Incorrect</button>
               <button className={`${btn} bg-white/20`} onClick={() => act('admin:skip')}>Skip</button>
             </>}
-            {phase === 'reveal' && <button className={`${btn} bg-gold text-fir`} onClick={() => act('admin:backToBoard')}>Back to board</button>}
+            {phase === 'reveal' && (game.lastResult === 'incorrect' || game.lastResult === 'skipped') && <>
+              {s.teams.map((t) => (
+                <button key={t.id} className={`${btn} ${styleOf(t).bg} ${styleOf(t).fg}`} onClick={() => act('admin:award', { team: t.id })}>
+                  {t.name}
+                </button>
+              ))}
+              <button className={`${btn} bg-white/20`} onClick={() => act('admin:backToBoard')}>Skip</button>
+            </>}
+            {phase === 'reveal' && game.lastResult === 'correct' && <button className={`${btn} bg-gold text-fir`} onClick={() => act('admin:backToBoard')}>Back to board</button>}
           </div>
           <ScoreBar s={s} big />
         </div>

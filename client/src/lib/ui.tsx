@@ -105,7 +105,7 @@ export function WinnerBanner({ s, big = false }: { s: PublicState; big?: boolean
       <h2 className={`font-display font-bold text-gold mt-2 ${big ? 'text-7xl' : 'text-3xl'}`}>
         {t ? `${t.name} wins!` : "It's a tie!"}
       </h2>
-      <p className={`mt-2 opacity-80 ${big ? 'text-3xl' : ''}`}>Happy holidays 🎄</p>
+      <p className={`mt-2 opacity-80 ${big ? 'text-3xl' : ''}`}>You are the greatest alive! 🎄</p>
     </div>
   );
 }

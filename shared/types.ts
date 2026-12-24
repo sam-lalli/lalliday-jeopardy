@@ -50,6 +50,7 @@ export interface GameConfig {
 export type Action =
   | { type: 'selectClue'; cat: number; idx: number; now: number }
   | { type: 'judge'; result: 'correct' | 'incorrect' }
+  | { type: 'award'; team: TeamId }
   | { type: 'timeout'; now: number }
   | { type: 'skip' }
   | { type: 'backToBoard' }
